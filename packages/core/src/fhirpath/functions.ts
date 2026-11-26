@@ -1182,7 +1182,7 @@ export const functions: Record<string, FhirPathFunction> = {
     return applyStringFunc(
       (str, start, length) => {
         const startIndex = start as number;
-        const endIndex = length ? startIndex + (length as number) : str.length;
+        const endIndex = length === undefined ? str.length : startIndex + Math.max(0, length as number);
         return startIndex < 0 || startIndex >= str.length ? undefined : str.substring(startIndex, endIndex);
       },
       context,

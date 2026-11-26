@@ -511,6 +511,16 @@ describe('FHIRPath functions', () => {
     ]);
   });
 
+  test('substring with a length of zero or less', () => {
+    // "If a negative or zero length is provided, the function returns an empty string"
+    expect(
+      functions.substring(context, [TYPED_APPLE], new LiteralAtom(toTypedValue(2)), new LiteralAtom(toTypedValue(0)))
+    ).toStrictEqual([toTypedValue('')]);
+    expect(
+      functions.substring(context, [TYPED_APPLE], new LiteralAtom(toTypedValue(3)), new LiteralAtom(toTypedValue(-2)))
+    ).toStrictEqual([toTypedValue('')]);
+  });
+
   test('startsWith', () => {
     expect(functions.startsWith(context, [TYPED_APPLE], new LiteralAtom(toTypedValue('app')))).toStrictEqual([
       TYPED_TRUE,

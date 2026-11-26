@@ -1902,6 +1902,10 @@ describe('FHIRPath Test Suite', () => {
     test('testSubstring5', () => {
       expect(evalFhirPath("'12345'.substring(-1).empty()", patient)).toStrictEqual([true]);
     });
+
+    test('substring with a computed length of zero', () => {
+      expect(evalFhirPath("'|abc'.substring(0, '|abc'.indexOf('|')) = ''", patient)).toStrictEqual([true]);
+    });
   });
 
   describe('testStartsWith', () => {
